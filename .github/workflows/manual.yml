@@ -1,6 +1,7 @@
 # The manual's site, openmobisim.github.io. This repository (openmobisim/openmobisim.github.io) holds only this
 # workflow: it builds the manual from the code repository, bahmanmdd/openmobisim, which is public, so no token is
-# needed, and publishes it here. It builds the latest release tag, or the tag or branch given when run by hand from the
+# needed, and publishes it here. It builds the latest release tag (v<major>.<minor>.<patch>; other tags starting with
+# v are not releases), or the tag or branch given when run by hand from the
 # Actions tab, and runs once a day, so a new release's manual is up within a day. The reference pages generated from
 # the code are committed with the manual, so the build needs neither the compiled core nor the cases.
 
@@ -35,7 +36,7 @@ jobs:
         run: |
           ref="$WANTED"
           if [ -z "$ref" ]; then
-            ref=$(git ls-remote --tags --refs --sort=-v:refname https://github.com/bahmanmdd/openmobisim.git 'v*' \
+            ref=$(git ls-remote --tags --refs --sort=-v:refname https://github.com/bahmanmdd/openmobisim.git 'v[0-9]*.[0-9]*.[0-9]*' \
               | head -n1 | sed 's#.*refs/tags/##')
           fi
           if [ -z "$ref" ]; then echo "No release tag yet: run by hand with a branch."; exit 1; fi
